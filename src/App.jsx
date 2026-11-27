@@ -1,6 +1,8 @@
 import { useState } from 'react'
+import { Routes, Route, useParams } from 'react-router'
 import './App.css'
 import TrialCard from './components/TrialCard'
+import TrialDetail from './components/TrialDetail'
 
 import trials from './data/trials'
 
@@ -26,26 +28,32 @@ const [completedTrialIds, setCompletedTrialIds] = useState(() => {
   }
   console.log('completedTrialIds', completedTrialIds)
   return (
-    <main>
-      <h1>Welcome to the Syntax Forge</h1>
-      <p>Completed Trials: {completedTrialIds.length} of {trials.length}</p>
-      {trials.map((trial) => (
-        <TrialCard
-          key={trial.id}
-          trialId={trial.id}
-          trialTitle={trial.trialTitle}
-          challengeText={trial.challengeText}
-          expectedOutput={trial.expectedOutput}
-          checkpointText={trial.checkpointText}
-          isTrialComplete={completedTrialIds.includes(trial.id)}
-          onTrialCompleteChange={(isChecked) => {
-            console.log('isChecked', isChecked)
-            handleTrialCompleteChange(trial.id, isChecked)
-          }}
+    <Routes>
+      <Route path="/" element={
+      <main>
+        <h1>Welcome to the Syntax Forge</h1>
+        <p>Completed Trials: {completedTrialIds.length} of {trials.length}</p>
+        {trials.map((trial) => (
+          <TrialCard
+            key={trial.id}
+            trialId={trial.id}
+            trialTitle={trial.trialTitle}
+            challengeText={trial.challengeText}
+            expectedOutput={trial.expectedOutput}
+            isTrialComplete={completedTrialIds.includes(trial.id)}
+            onTrialCompleteChange={(isChecked) => {
+              console.log('isChecked', isChecked)
+              handleTrialCompleteChange(trial.id, isChecked)
+            }}
 
-        />
-      ))}
-    </main>
+          />
+        ))}
+      </main>
+      } />
+      <Route path="/trials/:trialId" element={
+        <TrialDetail />
+      } />
+    </Routes>
   )
 }
 
