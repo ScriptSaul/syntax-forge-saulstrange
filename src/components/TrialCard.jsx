@@ -2,12 +2,6 @@
 import { Link } from 'react-router'
 
 function TrialCard(props) {
-    const completionStorageKey = `trial-${props.trialId}-complete`
-
-
-
-
-
 
 
     return (
@@ -23,7 +17,7 @@ function TrialCard(props) {
             type="checkbox"
             checked={props.isTrialComplete}
             onChange={(event) => {
-              localStorage.setItem(completionStorageKey, event.target.checked)
+
               props.onTrialCompleteChange(event.target.checked)
             }}
           />

@@ -18,6 +18,7 @@ const [completedTrialIds, setCompletedTrialIds] = useState(() => {
 })
 
   const handleTrialCompleteChange = (trialId, isChecked) => {
+    localStorage.setItem(`trial-${trialId}-complete`, isChecked)
     if (isChecked) {
       setCompletedTrialIds((currentTrialIds) => [...currentTrialIds, trialId])
     } else {
@@ -51,7 +52,11 @@ const [completedTrialIds, setCompletedTrialIds] = useState(() => {
       </main>
       } />
       <Route path="/trials/:trialId" element={
-        <TrialDetail />
+        <TrialDetail
+          onTrialCompleteChange={handleTrialCompleteChange}
+          completedTrialIds={completedTrialIds}
+
+        />
       } />
     </Routes>
   )
