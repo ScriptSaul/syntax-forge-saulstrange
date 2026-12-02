@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Routes, Route, useParams } from 'react-router'
+import { Routes, Route, Link } from 'react-router'
 import './App.css'
 import TrialCard from './components/TrialCard'
 import TrialDetail from './components/TrialDetail'
@@ -28,12 +28,24 @@ const [completedTrialIds, setCompletedTrialIds] = useState(() => {
     }
   }
   console.log('completedTrialIds', completedTrialIds)
+  const nextIncompleteTrial = trials.find((trial) => {
+    return !completedTrialIds.includes(trial.id)
+  })
+  console.log('nextIncompleteTrial', nextIncompleteTrial)
+  
   return (
     <Routes>
       <Route path="/" element={
       <main>
         <h1>Welcome to the Syntax Forge</h1>
         <p>Completed Trials: {completedTrialIds.length} of {trials.length}</p>
+        <progress value={completedTrialIds.length} max={trials.length} aria-label="Trial completion progress."/>
+        {nextIncompleteTrial ? (
+          <Link to={`/trials/${nextIncompleteTrial.id}`}>
+            Continue to {nextIncompleteTrial.trialTitle}
+          </Link>
+        ) : `All trials completed! You're really Forging ahead!🧠🔨`}
+
         {trials.map((trial) => (
           <TrialCard
             key={trial.id}
