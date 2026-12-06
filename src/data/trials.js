@@ -4,13 +4,13 @@ let trials = [{
 
   trialTitle: "Trial I: Forge Inventory",
 
-  challengeText: "Given ['iron', 'coal', 'iron', 'wood'], use filter() to keep only the 'iron' items.",
+  challengeText: "Given ['iron', 'coal', 'iron', 'wood'], create a new array containing only the 'iron' items.",
 
   expectedOutput: "['iron', 'iron']",
-  
-  checkpointText: "After you save the result of .filter() into a variable, put console.log() on the very next line and pass it that variable. You should see ['iron', 'iron'] in the console.",
 
-  codeStarter: `const items = ['iron', 'coal', 'iron', 'wood']`,
+  hints: ['Hint 1: Which array method keeps only the items that match a condition?', 'Hint 2: Use filter() on the array and save it to a new variable. Filter checks one item at a time and keeps it when your callback returns true.'],
+
+  starterCode: `const items = ['iron', 'coal', 'iron', 'wood']`,
 
   solutionCode: `const ironItems = items.filter(item => item === 'iron')`
   
@@ -24,9 +24,9 @@ let trials = [{
 
   expectedOutput: "[15, 25, 35]",
 
-  checkpointText: "Right after you save the result of .map() in a variable, use console.log() to print that variable. You should see [15, 25, 35] in the console.",
+  hints: ['Hint 1: Which array method allows you to transform each item in an array?', 'Hint 2: Use map() to create a new array with the transformed items.'],
 
-  codeStarter: `const gearLevels = [10, 20, 30]`,
+  starterCode: `const gearLevels = [10, 20, 30]`,
 
   solutionCode: `const upgradedGear = gearLevels.map(level => level + 5)`
 
@@ -39,16 +39,18 @@ let trials = [{
 
   expectedOutput: "Gerald's HP starts at 50, click Heal, and it changes to 60, and so on.",
 
-  checkpointText: "Inside the click handler, put a console.log() on the line immediately before the state setter. Log the current HP. The first click should log 50, and the second click should log 60. Check the console to verify the output.",
+  hints: ['Hint 1: How do you initialize a state variable with a default value in React?', 'Hint 2: Use the useState hook to manage Gerald\'s health and update it when the Heal button is clicked.'],
 
-  codeStarter: `
-  import { useState } from 'react'
-  function HealGerald() {
-    return (
-      <button>Heal</button>
-    )
-  }
+  starterCode: `import { useState } from 'react'
+    function HealGerald() {
+      return (
+        <div>
+          <button>Heal</button>
+        </div>
+      )
+    }
   `,
+
   solutionCode: `
   import { useState } from 'react'
   function HealGerald() {

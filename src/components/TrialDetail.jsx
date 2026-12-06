@@ -5,14 +5,22 @@ import trials from '../data/trials'
 function TrialDetail(props) {
     const [isCheckpointVisible, setIsCheckpointVisible] = useState(false)
     const [isSolutionVisible, setIsSolutionVisible] = useState(false)
+    const [revealHintCount, setRevealHintCount] = useState(0)
     const params = useParams()
     const notesStorageKey = `trial-${params.trialId}-notes`
+    const draftStorageKey = `trial-${params.trialId}-draft`
     const [attemptNotes, setAttemptNotes] = useState(() => localStorage.getItem(notesStorageKey) ?? '')
+    const [draftCode, setDraftCode] = useState(() => localStorage.getItem(draftStorageKey) ?? '')
     // const [isCopied, setIsCopied] = useState(false)
     // const [copyError, setCopyError] = useState('')
     
     const matchingTrial = trials.find((trial) => trial.id === Number(params.trialId))
-    const [draftCode, setDraftCode] = useState('')
+
+
+    function handleDraftChange(newCode) {
+        setDraftCode(newCode)
+        localStorage.setItem(draftStorageKey, newCode)
+    }
 
     if (!matchingTrial) {
         return <p>Trial not found.</p>
@@ -27,32 +35,31 @@ function TrialDetail(props) {
             <p>Status: {isTrialComplete ? 'Complete' : 'Incomplete'}</p>
             <p>{matchingTrial.challengeText}</p>
             <p>Expected output: {matchingTrial.expectedOutput}</p>
-            {matchingTrial.codeStarter && (
                 <section>
-                    <h2>Starter Code</h2>
-                    <pre className='starter-code'><code>{matchingTrial.codeStarter}</code></pre>
-                    {/* <button onClick={async () => {
-                        setCopyError('')
-                        try{
-                            await navigator.clipboard.writeText(matchingTrial.codeStarter)
-                            setIsCopied(true)
-                            setTimeout(() => setIsCopied(false), 2000)
-                        } catch (error) {
-                            setCopyError("Couldn't copy. Select the starter code and copy with Ctrl+C(Windows), Cmd+C(Mac), or right-click and select Copy.")
-                        }
-                    }}>
-                    {isCopied ? 'Copied!' : 'Copy Code'}
-                    </button>
-                    {copyError && <p>{copyError}</p>} */}
+                    <h2>Gerald's Guidance</h2>
+                    {matchingTrial.hints.slice(0, revealHintCount).map((hint, index) => (
+                        <p key={index}>{hint}</p>
+                    ))}
+                    {revealHintCount < matchingTrial.hints.length && (
+                        <button onClick={() => setRevealHintCount(revealHintCount + 1)}>
+                            Reveal Next Hint
+                        </button>
+                    )}
 
                 </section>
-            )}
-
+            {matchingTrial.starterCode && (
+                <button
+                    type="button" 
+                    onClick={() => handleDraftChange(matchingTrial.starterCode)}
+                    disabled={draftCode.length > 0}
+                    >
+                        Load Starter Code
+            </button>)}
             <label className="code-editor">
                 Your Code:
                 <textarea
                     value={draftCode}
-                    onChange={(event) => setDraftCode(event.target.value)}
+                    onChange={(event) => handleDraftChange(event.target.value)}
                     placeholder="Write your code here"
                 />
             </label>
@@ -105,3 +112,4 @@ function TrialDetail(props) {
 
 
 export default TrialDetail  
+
