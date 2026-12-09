@@ -10,9 +10,9 @@ let trials = [{
 
   hints: ['Hint 1: Which array method keeps only the items that match a condition?', 'Hint 2: Use filter() on the array and save it to a new variable. Filter checks one item at a time and keeps it when your callback returns true.'],
 
-  starterCode: `const items = ['iron', 'coal', 'iron', 'wood']`,
+  starterCode: `const items = ['iron', 'coal', 'iron', 'wood']`, 
 
-  solutionCode: `const ironItems = items.filter(item => item === 'iron')`
+  solutionCode: `const result = items.filter(item => item === 'iron')`
   
 
 }, {
