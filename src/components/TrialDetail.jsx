@@ -1,13 +1,9 @@
 import { useParams, Link } from 'react-router'
 import { useState, useRef } from 'react'
 import trials from '../data/trials'
+import TrialCodeEditor from './TrialCodeEditor'
 
 
-const closingPairs = {
-    '(': ')',
-    '[': ']',
-    '{': '}'
-}
 
 function TrialDetail(props) {
 
@@ -15,79 +11,18 @@ function TrialDetail(props) {
     const [revealHintCount, setRevealHintCount] = useState(0)
     const params = useParams()
     const notesStorageKey = `trial-${params.trialId}-notes`
-    const draftStorageKey = `trial-${params.trialId}-draft`
+
     const [attemptNotes, setAttemptNotes] = useState(() => localStorage.getItem(notesStorageKey) ?? '')
-    const [draftCode, setDraftCode] = useState(() => localStorage.getItem(draftStorageKey) ?? '')
+
     const [consoleOutput, setConsoleOutput] = useState('')
-    const lastPairEdit = useRef(null)
+
     
     const matchingTrial = trials.find((trial) => trial.id === Number(params.trialId))
 
-    function saveDraft(newCode) {
-        setDraftCode(newCode)
-        localStorage.setItem(draftStorageKey, newCode)
-    }
 
-    function handleDraftChange(newCode) {
-        lastPairEdit.current = null
-        saveDraft(newCode)
-    }
 
-    function handleEditorKeyDown(event) {
-        const textArea = event.currentTarget
-        const isUndoShortcut =
-            event.ctrlKey && !event.shiftKey && event.key.toLowerCase() === 'z'
 
-        if (isUndoShortcut) {
-            const previousEdit = lastPairEdit.current
-            if (!previousEdit) return
-
-            event.preventDefault()
-
-            saveDraft(previousEdit.draftCode)
-            lastPairEdit.current = null
-
-            requestAnimationFrame(() => {
-                textArea.setSelectionRange(previousEdit.start, previousEdit.end)
-            })
-
-            return
-        }
-        const cursorPosition = textArea.selectionStart
-        const hasSelection = textArea.selectionStart !== textArea.selectionEnd
-        
-        if (Object.values(closingPairs).includes(event.key) &&
-            !hasSelection &&
-            draftCode[cursorPosition] === event.key
-        ) {
-            event.preventDefault()
-            const nextPosition = cursorPosition + 1
-            textArea.setSelectionRange(nextPosition, nextPosition)
-            return
-        }
-
-        const closingPair = closingPairs[event.key]
-        if (!closingPair) return
-
-        event.preventDefault()
-
-        const start = textArea.selectionStart
-        const end = textArea.selectionEnd
-        const textBefore = draftCode.slice(0, start)
-        const selectedText = draftCode.slice(start, end)
-        const textAfter = draftCode.slice(end)
-        const nextDraft = `${textBefore}${event.key}${selectedText}${closingPair}${textAfter}`
-
-        lastPairEdit.current = { draftCode, start, end }
-
-        saveDraft(nextDraft)
-
-        requestAnimationFrame(() => {
-            textArea.setSelectionRange(start + 1, end + 1)
-        })
-    }
-
-    function handleRunCode() {
+    function handleRunCode(draftCode) {
         const worker = new Worker(new URL('./codeRunner.worker.js', import.meta.url))
         const timeoutId = setTimeout(() => {
             worker.terminate()
@@ -100,6 +35,7 @@ function TrialDetail(props) {
         })
         console.log('Sending code to worker:', draftCode)
         worker.postMessage({ codetoRun: draftCode })
+
     }
 
     if (!matchingTrial) {
@@ -127,41 +63,13 @@ function TrialDetail(props) {
                     )}
 
                 </section>
-            {matchingTrial.starterCode && (
-            <div>
-            <button
-                type="button" 
-                onClick={() => handleDraftChange(matchingTrial.starterCode)}
-                disabled={draftCode.length > 0}
-                >
-                    Load Starter Code
-            </button>
-            <p>(clear existing code to load starter code)</p>
-            </div>)}
-            <label className="code-editor">
-                Your Code:
-                <textarea
-                    value={draftCode}
-                    onChange={(event) => handleDraftChange(event.target.value)}
-                    onKeyDown={handleEditorKeyDown}
-                    placeholder="Write your code here"
-                />
-            </label>
-            <button type="button" onClick={() => handleDraftChange('')}
-                    disabled={draftCode.length === 0}
-                >
-                Clear Editor
-            </button>
-            <button type="button" onClick={handleRunCode}>
-                Run Code
-            </button>
-            <section>
-                <h3>Console Output</h3>
-                <pre>
-                    {consoleOutput || 'Run your code to see the output here.'}
-                </pre>
-            </section>
-
+           
+            <TrialCodeEditor
+                trialId={matchingTrial.id}
+                starterCode={matchingTrial.starterCode}
+                consoleOutput={consoleOutput}
+                handleRunCode={handleRunCode}
+            />
 
             {matchingTrial.solutionCode && (
             <section>
