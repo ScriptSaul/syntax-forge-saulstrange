@@ -1,5 +1,5 @@
 import { useParams, Link } from 'react-router'
-import { useState, useRef } from 'react'
+import { useState } from 'react'
 import trials from '../data/trials'
 import TrialCodeEditor from './TrialCodeEditor'
 
