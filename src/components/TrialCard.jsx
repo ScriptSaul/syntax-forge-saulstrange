@@ -2,30 +2,24 @@
 import { Link } from 'react-router'
 
 function TrialCard(props) {
-
-
     return (
       <section>
         <h2><Link to={`/trials/${props.trialId}`}>{props.trialTitle}</Link></h2>
         <p>{props.challengeText}</p>
         <p>Expected output: {props.expectedOutput}</p>
-        
-
 
         <label>
           <input
             type="checkbox"
             checked={props.isTrialComplete}
-            onChange={(event) => {
-
+            onChange={(event) => 
               props.onTrialCompleteChange(event.target.checked)
-            }}
+            }
           />
           {`Mark Trial ${props.trialId} Complete`}
         </label>
       </section>
     )
-
 }
 
 export default TrialCard

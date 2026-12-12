@@ -40,18 +40,19 @@ export default function TrialCodeEditor(props) {
             requestAnimationFrame(() => {
                 textArea.setSelectionRange(previousEdit.start, previousEdit.end)
             })
-
             return
         }
-        const cursorPosition = textArea.selectionStart
-        const hasSelection = textArea.selectionStart !== textArea.selectionEnd
-        
+
+        const start = textArea.selectionStart
+        const end = textArea.selectionEnd
+        const hasSelection = start !== end
+
         if (Object.values(closingPairs).includes(event.key) &&
             !hasSelection &&
-            draftCode[cursorPosition] === event.key
+            draftCode[start] === event.key
         ) {
             event.preventDefault()
-            const nextPosition = cursorPosition + 1
+            const nextPosition = start + 1
             textArea.setSelectionRange(nextPosition, nextPosition)
             return
         }
@@ -61,8 +62,6 @@ export default function TrialCodeEditor(props) {
 
         event.preventDefault()
 
-        const start = textArea.selectionStart
-        const end = textArea.selectionEnd
         const textBefore = draftCode.slice(0, start)
         const selectedText = draftCode.slice(start, end)
         const textAfter = draftCode.slice(end)
@@ -78,39 +77,39 @@ export default function TrialCodeEditor(props) {
     }
 
     return <>
-     {props.starterCode && (
+        {props.starterCode && (
             <div>
-            <button
-                type="button" 
-                onClick={() => handleDraftChange(props.starterCode)}
-                disabled={draftCode.length > 0}
+                <button
+                    type="button"
+                    onClick={() => handleDraftChange(props.starterCode)}
+                    disabled={draftCode.length > 0}
                 >
                     Load Starter Code
-            </button>
-            <p>(clear existing code to load starter code)</p>
+                </button>
+                <p>(clear existing code to load starter code)</p>
             </div>)}
-            <label className="code-editor">
-                Your Code:
-                <textarea
-                    value={draftCode}
-                    onChange={(event) => handleDraftChange(event.target.value)}
-                    onKeyDown={handleEditorKeyDown}
-                    placeholder="Write your code here"
-                />
-            </label>
-            <button type="button" onClick={() => handleDraftChange('')}
-                    disabled={draftCode.length === 0}
-                >
-                Clear Editor
-            </button>
-            <button type="button" onClick={() => props.handleRunCode(draftCode)}>
-                Run Code
-            </button>
-            <section>
-                <h3>Console Output</h3>
-                <pre>
-                    {props.consoleOutput || 'Run your code to see the output here.'}
-                </pre>
-            </section>
+        <label className="code-editor">
+            Your Code:
+            <textarea
+                value={draftCode}
+                onChange={(event) => handleDraftChange(event.target.value)}
+                onKeyDown={handleEditorKeyDown}
+                placeholder="Write your code here"
+            />
+        </label>
+        <button type="button" onClick={() => handleDraftChange('')}
+            disabled={draftCode.length === 0}
+        >
+            Clear Editor
+        </button>
+        <button type="button" onClick={() => props.handleRunCode(draftCode)}>
+            Run Code
+        </button>
+        <section>
+            <h3>Console Output</h3>
+            <pre>
+                {props.consoleOutput || 'Run your code to see the output here.'}
+            </pre>
+        </section>
     </>
 }

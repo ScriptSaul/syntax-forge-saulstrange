@@ -6,14 +6,12 @@ import TrialDetail from './components/TrialDetail'
 
 import trials from './data/trials'
 
-console.log(trials)
 
 function App() {
-const [completedTrialIds, setCompletedTrialIds] = useState(() => {
-    const completedTrials = trials.filter((trial) =>
-        localStorage.getItem(`trial-${trial.id}-complete`) === 'true'
+  const [completedTrialIds, setCompletedTrialIds] = useState(() => {
+  const completedTrials = trials.filter((trial) =>
+      localStorage.getItem(`trial-${trial.id}-complete`) === 'true'
     )
-
     return completedTrials.map((trial) => trial.id)
 })
 
@@ -27,11 +25,11 @@ const [completedTrialIds, setCompletedTrialIds] = useState(() => {
       )
     }
   }
-  console.log('completedTrialIds', completedTrialIds)
+
   const nextIncompleteTrial = trials.find((trial) => {
     return !completedTrialIds.includes(trial.id)
   })
-  console.log('nextIncompleteTrial', nextIncompleteTrial)
+
   
   return (
     <Routes>
@@ -54,11 +52,9 @@ const [completedTrialIds, setCompletedTrialIds] = useState(() => {
             challengeText={trial.challengeText}
             expectedOutput={trial.expectedOutput}
             isTrialComplete={completedTrialIds.includes(trial.id)}
-            onTrialCompleteChange={(isChecked) => {
-              console.log('isChecked', isChecked)
+            onTrialCompleteChange={(isChecked) => 
               handleTrialCompleteChange(trial.id, isChecked)
-            }}
-
+            }
           />
         ))}
       </main>
@@ -67,7 +63,6 @@ const [completedTrialIds, setCompletedTrialIds] = useState(() => {
         <TrialDetail
           onTrialCompleteChange={handleTrialCompleteChange}
           completedTrialIds={completedTrialIds}
-
         />
       } />
     </Routes>
